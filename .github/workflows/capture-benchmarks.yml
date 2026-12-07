@@ -74,8 +74,10 @@ jobs:
               # somewhere after F42 — omitted here since it doesn't resolve
               # on F44; automake/autoconf-archive/gettext-devel already cover
               # the install-sh-bootstrapping role it used to fill.
+              # With weak dependencies disabled, explicitly install rubypick
+              # for /usr/bin/ruby; the ruby package only provides ruby-mri.
               dnf install -y --setopt=install_weak_deps=False \
-                ca-certificates curl git ruby php-cli php-xml unzip findutils which \
+                ca-certificates curl git ruby rubypick php-cli php-xml unzip findutils which \
                 make gcc gcc-c++ autoconf autoconf-archive automake libtool \
                 pkgconf-pkg-config gettext-devel bison flex hwloc-devel \
                 openssl-devel zlib-devel libaio-devel \
@@ -196,7 +198,7 @@ jobs:
             image: fedora:44
             pkg_install: |
               dnf install -y --setopt=install_weak_deps=False \
-                ca-certificates curl git ruby php-cli php-xml unzip findutils which \
+                ca-certificates curl git ruby rubypick php-cli php-xml unzip findutils which \
                 make gcc gcc-c++ autoconf autoconf-archive automake libtool \
                 pkgconf-pkg-config gettext-devel bison flex hwloc-devel \
                 openssl-devel zlib-devel libaio-devel \

@@ -178,8 +178,13 @@ class WorkloadDispatchTest < Minitest::Test
       matrix = job.fetch("strategy").fetch("matrix").fetch("include")
       assert_equal %w[debian fedora ubuntu], matrix.map { |row| row.fetch("distro") }.sort
       matrix.each do |row|
-        assert_match(/libaio-(dev|devel)\b/, row.fetch("pkg_install"))
-        assert_match(/\bruby\b/, row.fetch("pkg_install"))
+        packages = row.fetch("pkg_install").lines.reject { |line| line.lstrip.start_with?("#") }.join
+        assert_match(/libaio-(dev|devel)\b/, packages)
+        assert_match(/\bruby\b/, packages)
+        if row.fetch("distro") == "fedora"
+          # Fedora's ruby package provides ruby-mri; rubypick supplies ruby.
+          assert_match(/\brubypick\b/, packages)
+        end
       end
       artifact = job.fetch("steps").find { |step| step["name"] == "Upload artifact" }
       assert_includes artifact.fetch("with").fetch("path"), "telemetry-latest.json"
