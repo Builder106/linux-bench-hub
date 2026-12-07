@@ -184,6 +184,7 @@ class WorkloadDispatchTest < Minitest::Test
         if row.fetch("distro") == "fedora"
           # Fedora's ruby package provides ruby-mri; rubypick supplies ruby.
           assert_match(/\brubypick\b/, packages)
+          assert_match(/\brubygem-json\b/, packages)
         end
       end
       artifact = job.fetch("steps").find { |step| step["name"] == "Upload artifact" }
