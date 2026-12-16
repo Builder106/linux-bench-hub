@@ -1,30 +1,22 @@
-# LinuxBenchHub Website (Rails 8 Showcase)
+# LinuxBenchHub website
 
-This Rails 8 app (`--skip-active-record`) renders LinuxBenchHub's benchmark writeups for Ubuntu, Fedora, and Debian as a static site.
+The Rails app reads the latest Phoronix XML for each distribution and architecture through [`Capture`](app/models/capture.rb). It serves comparison tables, individual benchmark views, and per-distribution pages.
 
-## Architecture
+## Run locally
 
-- **Data Source**: `DistroBenchmark` (`app/models/distro_benchmark.rb`) parses the per-distro Markdown writeups under `../benchmarks/<distro>/<distro>.md`.
-- **Static Export**: `bin/rails export:static` (`lib/tasks/export.rake`) writes static HTML and compiled assets to `export/`.
-- **Deployment**: Deployed directly to Vercel via static export ([`vercel.json`](../vercel.json)).
-
-## Local Development
+From `website/`, install the Ruby dependencies and start Rails. The app is served at `http://localhost:3000`.
 
 ```bash
-
-# Install dependencies
-
 bundle install
-
-# Run local development server (http://localhost:3000)
-
 bin/rails server
+```
 
-# Run Minitest suite
+Run the Rails tests with `bundle exec rake test`.
 
-bundle exec rake test
+## Export the site
 
-# Export static site locally
-
+```bash
 bin/rails export:static
 ```
+
+The [export task](lib/tasks/export.rake) writes rendered pages and assets to `export/`. The [Vercel configuration](../vercel.json) serves that directory. See the [design guide](design/README.md) for the artwork sources.

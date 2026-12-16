@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARM64 capture access</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: #ffffff; --ink: #1f2328; --muted: #59636e; --edge: #59636e; --box: #8c959f; --group: #d1d9e0; --groupfill: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --ink: #f0f6fc; --muted: #9198a1; --edge: #9198a1; --box: #656c76; --group: #3d444d; --groupfill: #151b23; --accent: #4493f8; } }
+html, body { margin: 0; background: var(--bg); }
+main { max-width: 700px; margin: 0 auto; }
+svg { display: block; width: 100%; height: auto; }
+text { font-family: "IBM Plex Sans", system-ui, sans-serif; fill: var(--ink); }
+.mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+.muted { fill: var(--muted); }
+.accent-text { fill: var(--accent); }
+.bg, .halo { fill: var(--bg); }
+.node { fill: var(--bg); stroke-width: 1.25; }
+.node.box { stroke: var(--box); }
+.node.accent { stroke: var(--accent); stroke-width: 2; }
+.group { fill: var(--groupfill); stroke: var(--group); }
+.boundary { fill: none; stroke: var(--box); stroke-dasharray: 6 6; }
+.edge { fill: none; stroke: var(--edge); stroke-width: 1.5; }
+.edge.accent { stroke: var(--accent); stroke-width: 2; }
+.edge.dashed { stroke-dasharray: 6 5; }
+.lifeline { fill: none; stroke: var(--group); stroke-dasharray: 4 5; }
+.tip { fill: var(--edge); }
+.tip-accent { fill: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 197" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">ARM64 capture access</title>
+<desc id="diagram-desc">GitHub Actions reaches the ARM64 host through an OCI ingress rule that allows SSH from the configured source range. The job uses Docker on the host and copies the captures back.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="tip" d="M0,0 L10,5 L0,10 Z"/></marker>
+<marker id="arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="tip-accent" d="M0,0 L10,5 L0,10 Z"/></marker>
+</defs>
+<rect class="bg" width="700" height="197"/>
+<rect class="boundary" x="224" y="23" width="469" height="120" rx="8"/>
+<text x="238" y="47" font-size="14" class="muted" font-weight="600">OCI public subnet</text>
+<rect class="node box" x="18" y="69" width="161" height="67" rx="6"/>
+<text x="98.5" y="96" font-size="16" text-anchor="middle" font-weight="600">GitHub Actions</text>
+<text x="98.5" y="117" font-size="14" class="muted" text-anchor="middle">Capture job</text>
+<rect class="node accent" x="249" y="69" width="148" height="67" rx="6"/>
+<text x="323" y="96" font-size="16" text-anchor="middle" font-weight="600">SSH ingress</text>
+<text x="323" y="117" font-size="14" class="muted" text-anchor="middle">Source range</text>
+<rect class="node box" x="495" y="69" width="180" height="67" rx="6"/>
+<text x="585" y="96" font-size="16" text-anchor="middle" font-weight="600">Ampere host</text>
+<text x="585" y="117" font-size="14" class="muted" text-anchor="middle">Docker containers</text>
+<path class="edge" d="M179,102.5 L249,102.5" marker-end="url(#arrow)"/>
+<rect class="halo" x="198.24" y="81.5" width="31.52" height="19"/>
+<text x="214" y="94.5" font-size="14" class="label" text-anchor="middle">SSH</text>
+<path class="edge" d="M397,102.5 L495,102.5" marker-end="url(#arrow)"/>
+<rect class="halo" x="414.56" y="81.5" width="62.88" height="19"/>
+<text x="446" y="94.5" font-size="14" class="label" text-anchor="middle">Port 22</text>
+<path class="edge dashed" d="M585,136 L585,181 L98.5,181 L98.5,136" marker-end="url(#arrow)"/>
+<rect class="halo" x="286.79" y="160" width="109.92" height="19"/>
+<text x="341.75" y="173" font-size="14" class="label" text-anchor="middle">Capture files</text>
+</svg>
+</main>
+<script type="application/json" id="diagram-spec">
+{
+  "title": "ARM64 capture access",
+  "desc": "GitHub Actions reaches the ARM64 host through an OCI ingress rule that allows SSH from the configured source range. The job uses Docker on the host and copies the captures back.",
+  "width": 700,
+  "nodes": [
+    {
+      "id": "actions",
+      "x": 18,
+      "y": 69,
+      "w": 161,
+      "title": "GitHub Actions",
+      "lines": [
+        "Capture job"
+      ],
+      "accent": false,
+      "center": true
+    },
+    {
+      "id": "ingress",
+      "x": 249,
+      "y": 69,
+      "w": 148,
+      "title": "SSH ingress",
+      "lines": [
+        "Source range"
+      ],
+      "accent": true,
+      "center": true
+    },
+    {
+      "id": "ampere",
+      "x": 495,
+      "y": 69,
+      "w": 180,
+      "title": "Ampere host",
+      "lines": [
+        "Docker containers"
+      ],
+      "accent": false,
+      "center": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "actions.r",
+      "to": "ingress.l",
+      "label": "SSH"
+    },
+    {
+      "from": "ingress.r",
+      "to": "ampere.l",
+      "label": "Port 22"
+    },
+    {
+      "from": "ampere.b",
+      "to": "actions.b",
+      "via": [
+        [
+          585,
+          181
+        ],
+        [
+          98.5,
+          181
+        ]
+      ],
+      "label": "Capture files",
+      "dashed": true
+    }
+  ],
+  "groups": [
+    {
+      "x": 224,
+      "y": 23,
+      "w": 469,
+      "h": 120,
+      "label": "OCI public subnet",
+      "boundary": true
+    }
+  ]
+}
+</script>
+</body>
+</html>

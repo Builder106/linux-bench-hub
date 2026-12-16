@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LinuxBenchHub capture flow</title>
+<title>Capture and site data flow</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 :root { color-scheme: light dark; --bg: #ffffff; --ink: #1f2328; --muted: #59636e; --edge: #59636e; --box: #8c959f; --group: #d1d9e0; --groupfill: #f6f8fa; --accent: #0969da; }
 @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --ink: #f0f6fc; --muted: #9198a1; --edge: #9198a1; --box: #656c76; --group: #3d444d; --groupfill: #151b23; --accent: #4493f8; } }
 html, body { margin: 0; background: var(--bg); }
-main { max-width: 880px; margin: 0 auto; }
+main { max-width: 848px; margin: 0 auto; }
 svg { display: block; width: 100%; height: auto; }
 text { font-family: "IBM Plex Sans", system-ui, sans-serif; fill: var(--ink); }
 .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
@@ -31,132 +31,116 @@ text { font-family: "IBM Plex Sans", system-ui, sans-serif; fill: var(--ink); }
 </head>
 <body>
 <main>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 223" role="img" aria-labelledby="diagram-title diagram-desc">
-<title id="diagram-title">LinuxBenchHub capture flow</title>
-<desc id="diagram-desc">On the first of each month a GitHub Actions workflow runs Phoronix in Ubuntu 26.04, Fedora 44, and Debian 13 containers, and on an Ampere ARM64 host over SSH. Both paths write a composite.xml file per distro. The R parsers turn that file into static writeups, and the Rails app reads the same file for its charts.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 215" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Capture and site data flow</title>
+<desc id="diagram-desc">The monthly workflow runs x86-64 containers on GitHub Actions and ARM64 containers on an Ampere host. Published XML is read by Rails for static export.</desc>
 <defs>
 <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="tip" d="M0,0 L10,5 L0,10 Z"/></marker>
 <marker id="arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="tip-accent" d="M0,0 L10,5 L0,10 Z"/></marker>
 </defs>
-<rect class="bg" width="880" height="223"/>
-<rect class="node box" x="16" y="83" width="180" height="67" rx="6"/>
-<text x="30" y="110" font-size="16" font-weight="600">Monthly workflow</text>
-<text x="30" y="131" font-size="14" class="muted">1st of each month</text>
-<rect class="node box" x="236" y="16" width="230" height="88" rx="6"/>
-<text x="250" y="43" font-size="16" font-weight="600">x86_64 containers</text>
-<text x="250" y="64" font-size="14" class="muted">Ubuntu 26.04, Fedora 44,</text>
-<text x="250" y="85" font-size="14" class="muted">Debian 13</text>
-<rect class="node box" x="236" y="140" width="230" height="67" rx="6"/>
-<text x="250" y="167" font-size="16" font-weight="600">ARM64 host</text>
-<text x="250" y="188" font-size="14" class="muted">Ampere, over SSH</text>
-<path class="node accent" d="M506,88 V145 A85,10 0 0 0 676,145 V88 A85,10 0 0 0 506,88 Z"/><ellipse class="node accent" cx="591" cy="88" rx="85" ry="10"/>
-<text x="520" y="115" font-size="16" class="mono" font-weight="600">composite.xml</text>
-<text x="520" y="136" font-size="14" class="muted">one per distro</text>
-<rect class="node box" x="716" y="16" width="148" height="67" rx="6"/>
-<text x="730" y="43" font-size="16" font-weight="600">R parsers</text>
-<text x="730" y="64" font-size="14" class="muted">writeups</text>
-<rect class="node box" x="716" y="140" width="148" height="67" rx="6"/>
-<text x="730" y="167" font-size="16" font-weight="600">Rails app</text>
-<text x="730" y="188" font-size="14" class="muted">charts</text>
-<path class="edge" d="M196,116.5 L216,116.5 L216,60 L236,60" marker-end="url(#arrow)"/>
-<path class="edge" d="M196,116.5 L216,116.5 L216,173.5 L236,173.5" marker-end="url(#arrow)"/>
-<path class="edge" d="M466,60 L486,60 L486,116.5 L506,116.5" marker-end="url(#arrow)"/>
-<path class="edge" d="M466,173.5 L486,173.5 L486,116.5 L506,116.5" marker-end="url(#arrow)"/>
-<path class="edge" d="M676,116.5 L696,116.5 L696,49.5 L716,49.5" marker-end="url(#arrow)"/>
-<path class="edge" d="M676,116.5 L696,116.5 L696,173.5 L716,173.5" marker-end="url(#arrow)"/>
+<rect class="bg" width="848" height="215"/>
+<rect class="node box" x="16" y="75" width="155" height="46" rx="6"/>
+<text x="93.5" y="103" font-size="16" text-anchor="middle" font-weight="600">Monthly runs</text>
+<rect class="node box" x="220" y="22" width="163" height="67" rx="6"/>
+<text x="301.5" y="49" font-size="16" text-anchor="middle" font-weight="600">x86-64 runs</text>
+<text x="301.5" y="70" font-size="14" class="muted" text-anchor="middle">GitHub Actions</text>
+<rect class="node box" x="220" y="132" width="163" height="67" rx="6"/>
+<text x="301.5" y="159" font-size="16" text-anchor="middle" font-weight="600">ARM64 runs</text>
+<text x="301.5" y="180" font-size="14" class="muted" text-anchor="middle">Ampere over SSH</text>
+<rect class="node accent" x="431" y="75" width="152" height="67" rx="6"/>
+<text x="507" y="102" font-size="16" text-anchor="middle" font-weight="600">Capture files</text>
+<text x="507" y="123" font-size="14" class="muted" text-anchor="middle">Phoronix XML</text>
+<rect class="node box" x="632" y="75" width="200" height="67" rx="6"/>
+<text x="732" y="102" font-size="16" text-anchor="middle" font-weight="600">Rails export</text>
+<text x="732" y="123" font-size="14" class="muted" text-anchor="middle">Comparison pages</text>
+<path class="edge" d="M171,87.88 L195.5,87.88 L195.5,55.5 L220,55.5" marker-end="url(#arrow)"/>
+<path class="edge" d="M171,108.12 L195.5,108.12 L195.5,165.5 L220,165.5" marker-end="url(#arrow)"/>
+<path class="edge" d="M383,55.5 L407,55.5 L407,93.09 L431,93.09" marker-end="url(#arrow)"/>
+<path class="edge" d="M383,165.5 L407,165.5 L407,125.25 L431,125.25" marker-end="url(#arrow)"/>
+<path class="edge" d="M583,108.5 L632,108.5" marker-end="url(#arrow)"/>
 </svg>
 </main>
 <script type="application/json" id="diagram-spec">
 {
-  "title": "LinuxBenchHub capture flow",
-  "desc": "On the first of each month a GitHub Actions workflow runs Phoronix in Ubuntu 26.04, Fedora 44, and Debian 13 containers, and on an Ampere ARM64 host over SSH. Both paths write a composite.xml file per distro. The R parsers turn that file into static writeups, and the Rails app reads the same file for its charts.",
-  "width": 880,
+  "title": "Capture and site data flow",
+  "desc": "The monthly workflow runs x86-64 containers on GitHub Actions and ARM64 containers on an Ampere host. Published XML is read by Rails for static export.",
+  "width": 850,
   "nodes": [
     {
-      "id": "cron",
+      "id": "workflow",
       "x": 16,
-      "y": 83,
-      "w": 180,
-      "title": "Monthly workflow",
-      "lines": [
-        "1st of each month"
-      ]
+      "y": 75,
+      "w": 155,
+      "title": "Monthly runs",
+      "lines": [],
+      "accent": false,
+      "center": true
     },
     {
       "id": "x86",
-      "x": 236,
-      "y": 16,
-      "w": 230,
-      "title": "x86_64 containers",
+      "x": 220,
+      "y": 22,
+      "w": 163,
+      "title": "x86-64 runs",
       "lines": [
-        "Ubuntu 26.04, Fedora 44,",
-        "Debian 13"
-      ]
+        "GitHub Actions"
+      ],
+      "accent": false,
+      "center": true
     },
     {
       "id": "arm",
-      "x": 236,
-      "y": 140,
-      "w": 230,
-      "title": "ARM64 host",
+      "x": 220,
+      "y": 132,
+      "w": 163,
+      "title": "ARM64 runs",
       "lines": [
-        "Ampere, over SSH"
-      ]
+        "Ampere over SSH"
+      ],
+      "accent": false,
+      "center": true
     },
     {
       "id": "xml",
-      "x": 506,
-      "y": 78,
-      "w": 170,
-      "title": "composite.xml",
-      "mono_title": true,
+      "x": 431,
+      "y": 75,
+      "w": 152,
+      "title": "Capture files",
       "lines": [
-        "one per distro"
+        "Phoronix XML"
       ],
-      "shape": "store",
-      "accent": true
-    },
-    {
-      "id": "r",
-      "x": 716,
-      "y": 16,
-      "w": 148,
-      "title": "R parsers",
-      "lines": [
-        "writeups"
-      ]
+      "accent": true,
+      "center": true
     },
     {
       "id": "rails",
-      "x": 716,
-      "y": 140,
-      "w": 148,
-      "title": "Rails app",
+      "x": 632,
+      "y": 75,
+      "w": 200,
+      "title": "Rails export",
       "lines": [
-        "charts"
-      ]
+        "Comparison pages"
+      ],
+      "accent": false,
+      "center": true
     }
   ],
   "edges": [
     {
-      "from": "cron.r",
+      "from": "workflow.r@0.28",
       "to": "x86.l"
     },
     {
-      "from": "cron.r",
+      "from": "workflow.r@0.72",
       "to": "arm.l"
     },
     {
       "from": "x86.r",
-      "to": "xml.l"
+      "to": "xml.l@0.27"
     },
     {
       "from": "arm.r",
-      "to": "xml.l"
-    },
-    {
-      "from": "xml.r",
-      "to": "r.l"
+      "to": "xml.l@0.75"
     },
     {
       "from": "xml.r",
