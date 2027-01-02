@@ -27,6 +27,24 @@ php -r '
   if ($xml->asXML($argv[1]) === false) { exit(1); }
 ' "$run_root/user-config.xml" "$run_root"
 
+# download.aircrack-ng.org answers CI runners with a 403 or a non-tarball
+# page, so pts/aircrack-ng never installs. Seed PTS's download cache with the
+# identical release tarball from GitHub. The checksum below is the one PTS
+# itself pins for aircrack-ng-1.7.tar.gz, so a bad mirror download is discarded.
+# PTS only reads the cache at PTS_DOWNLOAD_CACHE, not PTS_USER_PATH_OVERRIDE.
+aircrack_sha256=05a704e3c8f7792a17315080a21214a4448fd2452c1b0dd5226a3a55f90b58c3
+aircrack_tarball="$run_root/download-cache/aircrack-ng-1.7.tar.gz"
+mkdir -p "$run_root/download-cache"
+export PTS_DOWNLOAD_CACHE="$run_root/download-cache/"
+if curl -fsSL --retry 3 --max-time 120 \
+    -o "$aircrack_tarball" https://github.com/aircrack-ng/aircrack-ng/archive/refs/tags/1.7.tar.gz \
+  && echo "$aircrack_sha256  $aircrack_tarball" | sha256sum -c --status -; then
+  echo "Seeded download cache with aircrack-ng-1.7.tar.gz"
+else
+  rm -f -- "$aircrack_tarball"
+  echo "warning: could not seed aircrack-ng-1.7.tar.gz; PTS will try upstream" >&2
+fi
+
 printf 'y\nn\nn\nn\nn\nn\nn\n' | phoronix-test-suite batch-setup
 # All options are in the suite; stdin is closed so new prompts cannot hang CI.
 ruby "$scripts_dir/../../bin/lbh-telemetry" --json --output "$run_root/telemetry.json" \
